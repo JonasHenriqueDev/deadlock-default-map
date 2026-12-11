@@ -546,7 +546,7 @@ namespace DeadlockDefaultMap
             BackColor = Theme.Back; ForeColor = Theme.Text;
             FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(640, 800);
+            ClientSize = new Size(640, 832);
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
             // Header: name, subtitle, game folder.
@@ -576,20 +576,24 @@ namespace DeadlockDefaultMap
             header.Paint += (s, e) => { using (var pen = new Pen(Theme.Border)) e.Graphics.DrawLine(pen, 0, header.Height - 1, header.Width, header.Height - 1); };
 
             // Footer: status, remove, apply.
-            var footer = new Panel { Dock = DockStyle.Bottom, Height = 92, BackColor = Color.FromArgb(17, 24, 34) };
+            var footer = new Panel { Dock = DockStyle.Bottom, Height = 124, BackColor = Color.FromArgb(17, 24, 34) };
             footer.Paint += (s, e) => { using (var pen = new Pen(Theme.Border)) e.Graphics.DrawLine(pen, 0, 0, footer.Width, 0); };
             status.SetBounds(20, 12, 600, 20); status.AutoEllipsis = true;
             SetStatus(string.IsNullOrEmpty(cfg.Vpk) ? T.S("Not installed.", "Não instalado.") : T.S("Installed as addons\\", "Instalado em addons\\") + cfg.Vpk + ".", Theme.Good);
             footer.Controls.Add(status);
             footer.Controls.Add(new Label { Text = T.S("Works with CompLock. After a game update, click Apply again.", "Compatível com o CompLock. Depois de atualizar o jogo, clique em Aplicar de novo."), ForeColor = Theme.Muted, Left = 20, Top = 38, AutoSize = true });
-            var remove = new LinkLabel { Text = T.S("Remove mod", "Remover mod"), Left = 20, Top = 62, AutoSize = true, LinkColor = Theme.Muted, ActiveLinkColor = Theme.Text, LinkBehavior = LinkBehavior.HoverUnderline };
+            var remove = new Button { Text = T.S("Remove mod", "Remover mod"), Left = 310, Top = 66, Width = 150, Height = 44, FlatStyle = FlatStyle.Flat, BackColor = Theme.Card, ForeColor = Theme.Text, Font = new Font("Segoe UI", 10.5f, FontStyle.Bold), Cursor = Cursors.Hand };
+            remove.FlatAppearance.BorderColor = Theme.Bad;
+            remove.FlatAppearance.BorderSize = 1;
             remove.Click += (s, e) => Run(() =>
             {
+                if (MessageBox.Show(this, T.S("Remove the mod and bring back the Christmas map?", "Remover o mod e voltar o mapa de Natal?"),
+                        "Deadlock Default Map", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
                 Installer.Remove(cfg);
                 SetStatus(T.S("Mod removed. The addons folder stays mounted for other mods.", "Mod removido. A pasta addons continua ativa para outros mods."), Theme.Good);
             });
             footer.Controls.Add(remove);
-            var apply = new Button { Text = T.S("Apply", "Aplicar"), Left = 470, Top = 34, Width = 150, Height = 44, FlatStyle = FlatStyle.Flat, BackColor = Theme.Accent, ForeColor = Color.FromArgb(8, 22, 32), Font = new Font("Segoe UI", 11f, FontStyle.Bold), Cursor = Cursors.Hand };
+            var apply = new Button { Text = T.S("Apply", "Aplicar"), Left = 470, Top = 66, Width = 150, Height = 44, FlatStyle = FlatStyle.Flat, BackColor = Theme.Accent, ForeColor = Color.FromArgb(8, 22, 32), Font = new Font("Segoe UI", 11f, FontStyle.Bold), Cursor = Cursors.Hand };
             apply.FlatAppearance.BorderSize = 0;
             apply.Click += (s, e) => Run(() =>
             {
