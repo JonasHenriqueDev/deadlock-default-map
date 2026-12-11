@@ -12,7 +12,7 @@ Get it from [Releases](../../releases/latest):
 
 - `DeadlockDefaultMap.exe`: the app itself, nothing to install.
 - `DeadlockDefaultMap.zip`: the same app plus a Portuguese guide.
-- `DeadlockDefaultMap-manual.zip`: a ready-made VPK for installing by hand, without the app.
+- `DeadlockDefaultMap-manual.zip`: ready-made VPKs (the default set, or one per option) for installing by hand, without the app. The same files are in the [`manual/`](manual) folder of this repo.
 
 Requires Windows 10/11 (.NET Framework 4.8 is already built in).
 
@@ -44,7 +44,7 @@ The app builds one VPK with only the selected parts into `game/citadel/addons` (
 ## Manual install (without the app)
 
 1. Close Deadlock and open `Deadlock\game\citadel` (Steam → Deadlock → Manage → Browse local files).
-2. Copy `pak01_dir.vpk` from `DeadlockDefaultMap-manual.zip` into `game\citadel\addons` (create the folder if needed). If a `pak01_dir.vpk` is already there, rename ours to the next free number (`pak02_dir.vpk`, `pak03_dir.vpk`…). This VPK has the default set: original sky, no decorations, original soundtrack and lane ambience.
+2. From [`manual/`](manual) (or `DeadlockDefaultMap-manual.zip`), copy into `game\citadel\addons` (create the folder if needed) either `pak01_dir.vpk`, the default set (original sky, no decorations, original soundtrack and lane ambience), or only the options you want from `single-options/`. Name each file `pakNN_dir.vpk` with the next free numbers (with CompLock, which uses pak01–pak04, start at `pak05_dir.vpk`).
 3. Open `game\citadel\gameinfo.gi` in Notepad and keep a copy of it.
 4. If it doesn't mention `citadel/addons` yet (CompLock and most mod packs already add it), replace the two lines `Game citadel` and `Game core` inside `SearchPaths` with:
 

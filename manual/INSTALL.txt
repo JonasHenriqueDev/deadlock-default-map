@@ -1,0 +1,68 @@
+DEFAULT MAP – CLASSIC THEME WITHOUT SNOW (manual install)
+=========================================================
+
+Works with CompLock and other mod packs. The easier way is
+DeadlockDefaultMap.exe, which does all of this for you.
+
+WHAT'S HERE
+-----------
+pak01_dir.vpk      The default set in one file: original sky, no Christmas
+                   decorations, original soundtrack, original lane ambience.
+
+single-options\    One VPK per option, to pick only what you want:
+  sky.vpk            original sky
+  decorations.vpk    no string lights, garlands, mistletoe, zipline wreaths
+  crates.vpk         gift boxes become regular crates
+  music.vpk          original soundtrack (menu, hideout, match loading)
+  ambience.vpk       original lane ambience (no winter wind)
+  ground_snow.vpk    hide only the snow on the ground
+  falling_snow.vpk   hide only the falling snow
+To turn off ALL snow (the lightest choice) you don't need a VPK: see step 5.
+
+INSTALL
+-------
+1. Close Deadlock and open Deadlock\game\citadel
+   (Steam > Deadlock > Manage > Browse local files, then game\citadel).
+
+2. Copy the VPKs you want into game\citadel\addons (create the folder if
+   needed) and name each one pakNN_dir.vpk, using the next free numbers.
+   Example with an empty addons folder: pak01_dir.vpk, pak02_dir.vpk...
+   If you use CompLock (it takes pak01 to pak04), start at pak05_dir.vpk.
+   Use either pak01_dir.vpk from here or the single options, not both.
+
+3. Open game\citadel\gameinfo.gi in Notepad and keep a copy of it.
+
+4. If it does not mention citadel/addons yet (CompLock and most mod packs
+   already add it), replace these two lines inside SearchPaths:
+
+       Game        citadel
+       Game        core
+
+   with:
+
+       Game        citadel/addons
+       Mod         citadel
+       Write       citadel
+       Game        citadel
+       Write       core
+       Mod         core
+       Game        core
+
+5. To turn off all snow (ground, falling snow, footprints), add this line
+   right after "ConVars {":
+
+       "r_citadel_snow" "0"
+
+   It only works from gameinfo.gi, not from the console.
+
+6. Save and start the game.
+
+Game updates replace gameinfo.gi: redo steps 4 and 5 after each update.
+To uninstall, delete the VPKs and restore your copy of gameinfo.gi (or verify
+the game files in Steam).
+
+LIMITATION: the hideout keeps the Christmas theme (its snow is part of the
+level geometry; hiding it leaves a black floor and holes).
+
+Visual only, client-side; use at your own risk.
+https://github.com/JonasHenriqueDev/deadlock-default-map
