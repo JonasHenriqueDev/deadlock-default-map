@@ -34,7 +34,12 @@ Requires Windows 10/11 (.NET Framework 4.8 is already built in).
 | Original soundtrack | `Music.*.Xmas` sound events play the regular menu, hideout and loading tracks again. |
 | Original lane ambience | Winter ambience beds go back to the regular ones. |
 
-The app builds one VPK with only the selected parts into `game/citadel/addons` (the next free `pakNN_dir.vpk`, so it sits alongside CompLock and other packs), mounts `citadel/addons` in `gameinfo.gi` if needed and backs up `gameinfo.gi` before changing it. The hideout stays as it is: its snow is real geometry with nothing underneath.
+The app builds one VPK with only the selected parts into `game/citadel/addons` (the next free `pakNN_dir.vpk`, so it sits alongside CompLock and other packs), mounts `citadel/addons` in `gameinfo.gi` if needed and backs up `gameinfo.gi` before changing it.
+
+## Limitations
+
+- **The hideout keeps the Christmas theme.** Its snow is real geometry with nothing underneath, so hiding it leaves a black floor and holes. Only the hideout's falling snow, decorations and music change.
+- The options that replace sound events (soundtrack, lane ambience) copy the game's own files; if a patch changes them, get the latest release.
 
 ## Manual install (without the app)
 

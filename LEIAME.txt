@@ -27,7 +27,11 @@ Opções:
 
 O programa monta um VPK só com o que foi escolhido em game\citadel\addons (no
 próximo número livre), ativa a pasta addons no gameinfo.gi se precisar e
-guarda uma cópia do gameinfo.gi antes de mexer. O hideout continua de Natal.
+guarda uma cópia do gameinfo.gi antes de mexer.
+
+Limitação: o hideout continua com o tema de Natal. A neve dele é parte do
+cenário e, sem ela, fica chão preto e buracos; lá só mudam a neve caindo, os
+enfeites e a música.
 
 Instalação manual (sem o programa): baixe DeadlockDefaultMap-manual.zip e siga
 o INSTALL.txt de dentro dele (em inglês) ou a seção "Manual install" do
