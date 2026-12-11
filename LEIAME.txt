@@ -1,0 +1,37 @@
+DEFAULT MAP – TEMA CLÁSSICO SEM NEVE (Deadlock, Natal 2026)
+=============================================================
+
+Volta o visual normal do mapa depois da atualização de Natal, para deixar o
+jogo mais leve, mantendo as estruturas novas (piscina congelada/pista de gelo,
+árvore e caixas). Cada parte pode ser ligada ou desligada.
+Compatível com o CompLock e outros packs de mods.
+
+Como usar:
+1. Feche o Deadlock e abra DeadlockDefaultMap.exe (não precisa instalar nada).
+2. Confira a pasta do jogo (ele acha sozinho pela Steam; se não achar, clique
+   em Alterar).
+3. Escolha o que tirar e clique em Aplicar. "Remover mod" desfaz tudo.
+4. Depois de uma atualização do jogo ou de reinstalar outro pack de mods
+   (ex.: CompLock), abra de novo e clique em Aplicar.
+(Com o Windows em português o programa já aparece em português.)
+
+Opções:
+- Neve: Manter, Só do chão, Só a que cai ou Toda a neve (o mais leve; usa a
+  linha "r_citadel_snow" "0" no gameinfo.gi, que não funciona pelo console).
+- Céu original do mapa.
+- Sem enfeites: tira pisca-piscas, guirlandas, visco, frutinhas e guirlandas
+  das tirolesas. A árvore e a piscina congelada ficam.
+- Caixas normais: as caixas de presente viram caixas normais.
+- Trilha sonora original: músicas de antes do evento (menu, hideout, conexão).
+- Som ambiente original: lanes sem o vento de inverno.
+
+O programa monta um VPK só com o que foi escolhido em game\citadel\addons (no
+próximo número livre), ativa a pasta addons no gameinfo.gi se precisar e
+guarda uma cópia do gameinfo.gi antes de mexer. O hideout continua de Natal.
+
+Instalação manual (sem o programa): baixe DeadlockDefaultMap-manual.zip e siga
+o INSTALL.txt de dentro dele (em inglês) ou a seção "Manual install" do
+repositório.
+
+Só visual, client-side; use por sua conta e risco.
+Código: https://github.com/JonasHenriqueDev/deadlock-default-map
