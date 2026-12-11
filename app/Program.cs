@@ -233,7 +233,11 @@ namespace DeadlockDefaultMap
         {
             var asm = Assembly.GetExecutingAssembly();
             var r = new SortedDictionary<string, byte[]>(StringComparer.Ordinal);
-            foreach (var opt in options)
+            // "All snow" also hides the snow materials, so the snow is gone even if the game
+            // ignores the r_citadel_snow line (e.g. after an update).
+            var list = options.ToList();
+            if (list.Contains("no_snow")) list.AddRange(new[] { "ground_snow", "falling_snow" });
+            foreach (var opt in list.Distinct())
             {
                 var prefix = "mod/" + opt + "/";
                 foreach (var res in asm.GetManifestResourceNames().Where(n => n.StartsWith(prefix, StringComparison.Ordinal)))
@@ -284,7 +288,7 @@ namespace DeadlockDefaultMap
             }
             if (t != orig)
             {
-                File.Copy(gi, gi + ".before-default-map-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"));
+                File.Copy(gi, gi + ".before-default-map-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"), true);
                 File.WriteAllText(gi, t);
             }
         }

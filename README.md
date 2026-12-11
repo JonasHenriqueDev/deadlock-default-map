@@ -25,7 +25,7 @@ Requires Windows 10/11 (.NET Framework 4.8 is already built in).
 
 | Option | What it does |
 | --- | --- |
-| Snow: All snow | Adds `"r_citadel_snow" "0"` to `gameinfo.gi`. Ground snow, falling snow, footprints and impact marks are drawn by the game client, not the map, so this is the lightest choice. The convar is dev-only and does not work from the console. |
+| Snow: All snow | Adds `"r_citadel_snow" "0"` to `gameinfo.gi` and also hides the snow materials, in case a game update ignores that line. Ground snow, falling snow, footprints and impact marks are drawn by the game client, not the map, so this is the lightest choice. The convar is dev-only and does not work from the console. |
 | Snow: Ground only | Replaces `materials/dev/citadel_snow` with the game's invisible material, keeping the falling snow. |
 | Snow: Falling only | Same for `citadel_snowfall`, plus null hideout snow particles, keeping the white ground. |
 | Original sky | Points the winter skybox material at the regular one. |
@@ -44,7 +44,7 @@ The app builds one VPK with only the selected parts into `game/citadel/addons` (
 ## Manual install (without the app)
 
 1. Close Deadlock and open `Deadlock\game\citadel` (Steam → Deadlock → Manage → Browse local files).
-2. From [`manual/`](manual) (or `DeadlockDefaultMap-manual.zip`), copy into `game\citadel\addons` (create the folder if needed) either `pak01_dir.vpk`, the default set (original sky, no decorations, original soundtrack and lane ambience), or only the options you want from `single-options/`. Name each file `pakNN_dir.vpk` with the next free numbers (with CompLock, which uses pak01–pak04, start at `pak05_dir.vpk`).
+2. From [`manual/`](manual) (or `DeadlockDefaultMap-manual.zip`), copy into `game\citadel\addons` (create the folder if needed) either `pak01_dir.vpk`, the default set (no ground or falling snow, original sky, no decorations, original soundtrack and lane ambience), or only the options you want from `single-options/`. Name each file `pakNN_dir.vpk` with the next free numbers (with CompLock, which uses pak01–pak04, start at `pak05_dir.vpk`).
 3. Open `game\citadel\gameinfo.gi` in Notepad and keep a copy of it.
 4. If it doesn't mention `citadel/addons` yet (CompLock and most mod packs already add it), replace the two lines `Game citadel` and `Game core` inside `SearchPaths` with:
 

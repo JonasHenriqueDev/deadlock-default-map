@@ -6,8 +6,9 @@ DeadlockDefaultMap.exe, which does all of this for you.
 
 WHAT'S HERE
 -----------
-pak01_dir.vpk      The default set in one file: original sky, no Christmas
-                   decorations, original soundtrack, original lane ambience.
+pak01_dir.vpk      The default set in one file: no ground or falling snow,
+                   original sky, no Christmas decorations, original
+                   soundtrack, original lane ambience.
 
 single-options\    One VPK per option, to pick only what you want:
   sky.vpk            original sky
@@ -17,7 +18,7 @@ single-options\    One VPK per option, to pick only what you want:
   ambience.vpk       original lane ambience (no winter wind)
   ground_snow.vpk    hide only the snow on the ground
   falling_snow.vpk   hide only the falling snow
-To turn off ALL snow (the lightest choice) you don't need a VPK: see step 5.
+Step 5 also turns off the snow system itself (footprints too), the lightest choice.
 
 INSTALL
 -------
