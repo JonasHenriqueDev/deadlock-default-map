@@ -4,7 +4,10 @@ A small Windows tool for Deadlock that brings back the regular map look after th
 
 **Works with CompLock** and other mod packs.
 
-![Screenshot](screenshot.png)
+![The plaza with the frozen pool and the tree, without snow](images/plaza.jpg)
+![Broadway without snow](images/broadway.jpg)
+
+![The app](images/app.png)
 
 ## Download
 
