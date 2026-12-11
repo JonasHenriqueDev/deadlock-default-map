@@ -1,5 +1,6 @@
 // kvpatch <input_c> <output_c> <mode> [args]
 //   xmas            : every "X.Xmas" event becomes a copy of event "X"; with no match it is muted
+//   copy A B ...    : event A becomes a copy of event B
 //   replace A B ... : replaces text A with B in every string value
 using ValveResourceFormat;
 using ValveResourceFormat.ResourceTypes;
@@ -32,6 +33,16 @@ if (mode == "xmas")
             }
             Console.WriteLine($"{key} -> muted");
         }
+        changes++;
+    }
+}
+else if (mode == "copy")
+{
+    // copy A B ... : event A becomes a copy of event B
+    for (var i = 3; i + 1 < args.Length; i += 2)
+    {
+        root[args[i]] = root[args[i + 1]];
+        Console.WriteLine($"{args[i]} -> {args[i + 1]}");
         changes++;
     }
 }
