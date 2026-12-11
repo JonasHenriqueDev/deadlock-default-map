@@ -8,7 +8,10 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Reflection;
+using System.Threading.Tasks;
+using System.Web.Script.Serialization;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -23,7 +26,8 @@ namespace DeadlockDefaultMap
         {
             // Command line (testing/automation):
             //   --apply a,b [--game X] | --remove [--game X] | --build out.vpk a,b
-            if (args.Length > 0)
+            var updated = args.Length > 0 && args[0] == "--updated";
+            if (args.Length > 0 && !updated)
             {
                 try
                 {
@@ -46,7 +50,7 @@ namespace DeadlockDefaultMap
             }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainWindow());
+            Application.Run(new MainWindow(updated));
             return 0;
         }
     }
@@ -376,6 +380,91 @@ namespace DeadlockDefaultMap
         }
     }
 
+    // Self-update from the latest GitHub release: the mod files live inside the exe,
+    // so updating the exe also updates the mod.
+    internal static class Updater
+    {
+        private const string Api = "https://api.github.com/repos/JonasHenriqueDev/deadlock-default-map/releases/latest";
+        private const string Asset = "DeadlockDefaultMap.exe";
+
+        public sealed class Release { public Version Version; public string Tag, Url, Sha256; }
+
+        private static Version Norm(Version v) => new Version(v.Major, v.Minor, Math.Max(v.Build, 0));
+        public static Version Current => Norm(Assembly.GetExecutingAssembly().GetName().Version);
+        public static string CurrentText => Current.ToString(3);
+
+        private static WebClient Client()
+        {
+            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+            var wc = new WebClient();
+            wc.Headers[HttpRequestHeader.UserAgent] = "DeadlockDefaultMap/" + CurrentText;
+            return wc;
+        }
+
+        // Returns the latest release if it is newer than this exe, otherwise null.
+        public static Release Check()
+        {
+            string json;
+            using (var wc = Client())
+            {
+                wc.Headers[HttpRequestHeader.Accept] = "application/vnd.github+json";
+                json = wc.DownloadString(Api);
+            }
+            var d = (Dictionary<string, object>)new JavaScriptSerializer().DeserializeObject(json);
+            var tag = d["tag_name"] as string ?? "";
+            if (!Version.TryParse(tag.TrimStart('v', 'V'), out var v) || Norm(v) <= Current) return null;
+            foreach (var a in (object[])d["assets"])
+            {
+                var ad = (Dictionary<string, object>)a;
+                if ((ad["name"] as string) != Asset) continue;
+                ad.TryGetValue("digest", out var digest);
+                var sha = digest as string;
+                return new Release
+                {
+                    Version = Norm(v), Tag = tag,
+                    Url = (string)ad["browser_download_url"],
+                    Sha256 = sha != null && sha.StartsWith("sha256:") ? sha.Substring(7).ToLowerInvariant() : null,
+                };
+            }
+            return null;
+        }
+
+        // Downloads the new exe, swaps it in (a running exe can be renamed) and starts it.
+        public static void Install(Release r)
+        {
+            var exe = Application.ExecutablePath;
+            var tmp = exe + ".new";
+            var old = exe + ".old";
+            using (var wc = Client()) wc.DownloadFile(r.Url, tmp);
+            if (r.Sha256 != null)
+            {
+                string got;
+                using (var sha = SHA256.Create())
+                using (var fs = File.OpenRead(tmp))
+                    got = BitConverter.ToString(sha.ComputeHash(fs)).Replace("-", "").ToLowerInvariant();
+                if (got != r.Sha256)
+                {
+                    File.Delete(tmp);
+                    throw new Exception(T.S("The download is corrupted. Try again.", "O download veio corrompido. Tente de novo."));
+                }
+            }
+            if (File.Exists(old)) File.Delete(old);
+            File.Move(exe, old);
+            try { File.Move(tmp, exe); }
+            catch { File.Move(old, exe); throw; }
+            Process.Start(exe, "--updated");
+        }
+
+        public static void Cleanup()
+        {
+            for (var i = 0; i < 20; i++)
+            {
+                try { var old = Application.ExecutablePath + ".old"; if (File.Exists(old)) File.Delete(old); return; }
+                catch { System.Threading.Thread.Sleep(250); }
+            }
+        }
+    }
+
     internal static class Theme
     {
         public static readonly Color Back = Color.FromArgb(13, 18, 26);
@@ -448,8 +537,9 @@ namespace DeadlockDefaultMap
         private readonly List<Button> snowButtons = new List<Button>();
         private string snow = "";
         private readonly Label status = new Label();
+        private Updater.Release update;
 
-        public MainWindow()
+        public MainWindow(bool updated = false)
         {
             Text = "Deadlock Default Map";
             Font = new Font("Segoe UI", 9.5f);
@@ -462,7 +552,7 @@ namespace DeadlockDefaultMap
             // Header: name, subtitle, game folder.
             var header = new Panel { Dock = DockStyle.Top, Height = 96, BackColor = Theme.Back };
             header.Controls.Add(new Label { Text = "Default Map", Font = new Font("Segoe UI", 17f, FontStyle.Bold), Left = 20, Top = 12, AutoSize = true });
-            header.Controls.Add(new Label { Text = T.S("Deadlock · classic theme without snow", "Deadlock · tema clássico sem neve"), ForeColor = Theme.Muted, Left = 176, Top = 24, AutoSize = true });
+            header.Controls.Add(new Label { Text = T.S("Deadlock · classic theme without snow", "Deadlock · tema clássico sem neve") + "  ·  v" + Updater.CurrentText, ForeColor = Theme.Muted, Left = 176, Top = 24, AutoSize = true });
             var repo = new LinkLabel { Text = "GitHub", Left = 576, Top = 24, AutoSize = true, LinkColor = Theme.Accent, ActiveLinkColor = Theme.Accent, LinkBehavior = LinkBehavior.HoverUnderline };
             repo.Click += (s, e) => { try { Process.Start(Installer.RepoUrl); } catch { } };
             header.Controls.Add(repo);
@@ -503,6 +593,14 @@ namespace DeadlockDefaultMap
             apply.FlatAppearance.BorderSize = 0;
             apply.Click += (s, e) => Run(() =>
             {
+                if (update != null)
+                {
+                    SetStatus(T.S("Downloading ", "Baixando a ") + update.Tag + "...", Theme.Muted);
+                    Refresh();
+                    Updater.Install(update); // restarts the app, which reapplies the mod
+                    Close();
+                    return;
+                }
                 cfg.Options = new List<string>();
                 if (snow != "") cfg.Options.Add(snow);
                 cfg.Options.AddRange(Catalog.Options.Where(o => toggles[o.Id].Checked).Select(o => o.Id));
@@ -512,6 +610,34 @@ namespace DeadlockDefaultMap
                     : T.S("Installed as addons\\", "Instalado em addons\\") + cfg.Vpk + T.S(". Start Deadlock.", ". Abra o Deadlock."), Theme.Good);
             });
             footer.Controls.Add(apply);
+
+            // After a self-update: clean up and rebuild the mod with the new files.
+            if (updated)
+            {
+                Updater.Cleanup();
+                if (!string.IsNullOrEmpty(cfg.Vpk) || cfg.Options.Contains("no_snow"))
+                {
+                    try
+                    {
+                        Installer.Apply(cfg);
+                        SetStatus(T.S("Updated to v", "Atualizado para a v") + Updater.CurrentText + T.S(". Mod reapplied.", ". Mod reaplicado."), Theme.Good);
+                    }
+                    catch (Exception ex)
+                    {
+                        SetStatus(T.S("Updated to v", "Atualizado para a v") + Updater.CurrentText + T.S(". Click Apply: ", ". Clique em Aplicar: ") + ex.Message, Theme.Bad);
+                    }
+                }
+            }
+
+            // Look for a newer release in the background; the main button becomes "Update".
+            Shown += async (s, e) =>
+            {
+                var r = await Task.Run(() => { try { return Updater.Check(); } catch { return null; } });
+                if (r == null || IsDisposed) return;
+                update = r;
+                apply.Text = T.S("Update", "Atualizar");
+                SetStatus(T.S("New version ", "Nova versão ") + r.Tag + T.S(" available. Click Update.", " disponível. Clique em Atualizar."), Theme.Accent);
+            };
 
             // Options list.
             var body = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Theme.Back };
