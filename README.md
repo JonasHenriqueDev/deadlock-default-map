@@ -14,7 +14,7 @@ A small Windows tool for Deadlock that brings back the regular map look after th
 Get it from [Releases](../../releases/latest):
 
 - `DeadlockDefaultMap.exe`: the app itself, nothing to install.
-- `DeadlockDefaultMap.zip`: the same app plus a Portuguese guide.
+- `DeadlockDefaultMap.zip`: the same app plus a short guide (`README.txt`, and `LEIAME.txt` in Portuguese).
 - `DeadlockDefaultMap-manual.zip`: ready-made VPKs (the default set, or one per option) for installing by hand, without the app. The same files are in the [`manual/`](manual) folder of this repo.
 
 Requires Windows 10/11 (.NET Framework 4.8 is already built in).
