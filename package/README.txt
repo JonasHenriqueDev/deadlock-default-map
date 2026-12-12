@@ -2,8 +2,8 @@ DEFAULT MAP – CLASSIC THEME WITHOUT SNOW (Deadlock, Christmas 2026)
 ====================================================================
 
 Brings back the regular map look after the Christmas update, for better
-performance, while keeping the new structures (frozen pool/ice rink, tree and
-crates). Every part can be turned on or off. Works with CompLock and other
+performance, while keeping the new structures (frozen pool/ice rink and
+tree). Every part can be turned on or off. Works with CompLock and other
 mod packs. (LEIAME.txt is the same guide in Portuguese.)
 
 How to use:
@@ -21,7 +21,6 @@ Options:
 - Original sky.
 - No decorations: string lights, garlands, mistletoe, berries and zipline
   wreaths. The tree and the frozen pool stay.
-- Regular crates: gift boxes become wooden crates, with wooden crate sounds.
 - Original soundtrack: menu, hideout and match loading music.
 - Original lane ambience: no winter wind.
 

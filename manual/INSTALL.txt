@@ -13,7 +13,6 @@ pak01_dir.vpk      The default set in one file: no ground or falling snow,
 single-options\    One VPK per option, to pick only what you want:
   sky.vpk            original sky
   decorations.vpk    no string lights, garlands, mistletoe, zipline wreaths
-  crates.vpk         gift boxes become regular crates
   music.vpk          original soundtrack (menu, hideout, match loading)
   ambience.vpk       original lane ambience (no winter wind)
   ground_snow.vpk    hide only the snow on the ground

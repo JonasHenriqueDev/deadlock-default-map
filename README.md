@@ -1,6 +1,6 @@
 # Default Map – Classic Theme Without Snow
 
-A small Windows tool for Deadlock that brings back the regular map look after the 2026 Christmas update, for better performance, while keeping the new map structures: the frozen pool/ice rink, the tree and the crates. Every part can be turned on or off on its own.
+A small Windows tool for Deadlock that brings back the regular map look after the 2026 Christmas update, for better performance, while keeping the new map structures: the frozen pool/ice rink and the tree. Every part can be turned on or off on its own.
 
 **Works with CompLock** and other mod packs.
 
@@ -33,7 +33,6 @@ Requires Windows 10/11 (.NET Framework 4.8 is already built in).
 | Snow: Falling only | Same for `citadel_snowfall`, plus null hideout snow particles, keeping the white ground. |
 | Original sky | Points the winter skybox material at the regular one. |
 | No decorations | String lights, garlands, mistletoe, berries and zipline wreaths. |
-| Regular crates | Breakable gift box models use the regular container models. |
 | Original soundtrack | `Music.*.Xmas` sound events play the regular menu, hideout and loading tracks again. |
 | Original lane ambience | Winter ambience beds go back to the regular ones. |
 

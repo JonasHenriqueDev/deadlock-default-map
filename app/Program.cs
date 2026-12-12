@@ -84,9 +84,6 @@ namespace DeadlockDefaultMap
             new Option("decorations", T.S("MAP", "MAPA"),
                 T.S("No decorations", "Sem enfeites"),
                 T.S("Removes string lights, garlands and mistletoe. The tree and the frozen pool stay.", "Tira pisca-piscas, guirlandas e visco. A árvore e a piscina congelada ficam.")),
-            new Option("crates", T.S("MAP", "MAPA"),
-                T.S("Regular crates", "Caixas normais"),
-                T.S("Breakable gift boxes use the regular crate look.", "As caixas de presente quebráveis voltam a ser caixas normais.")),
             new Option("music", T.S("SOUND", "SOM"),
                 T.S("Original soundtrack", "Trilha sonora original"),
                 T.S("Menu, hideout and match loading music from before the event.", "Músicas do menu, do hideout e da conexão de antes do evento.")),
@@ -551,7 +548,7 @@ namespace DeadlockDefaultMap
             BackColor = Theme.Back; ForeColor = Theme.Text;
             FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false;
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(640, 832);
+            ClientSize = new Size(640, 756);
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
             // Header: name, subtitle, game folder.
