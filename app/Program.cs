@@ -199,6 +199,9 @@ namespace DeadlockDefaultMap
                 if (File.Exists(target)) File.Delete(target);
                 name = "";
             }
+            // Drop older copies of this mod (e.g. one another pack renumbered), so unticked options really go away.
+            foreach (var f in Directory.GetFiles(addons, "pak*_dir.vpk"))
+                if (!string.Equals(Path.GetFileName(f), name, StringComparison.OrdinalIgnoreCase) && Vpk.IsOurs(f)) File.Delete(f);
             UpdateGameInfo(cfg.Game, cfg.Options.Contains("no_snow"));
             cfg.Vpk = name;
             cfg.Save();
@@ -208,7 +211,6 @@ namespace DeadlockDefaultMap
         {
             Check(cfg);
             var addons = Path.Combine(cfg.Game, "addons");
-            if (!string.IsNullOrEmpty(cfg.Vpk) && File.Exists(Path.Combine(addons, cfg.Vpk))) File.Delete(Path.Combine(addons, cfg.Vpk));
             if (Directory.Exists(addons))
                 foreach (var f in Directory.GetFiles(addons, "pak*_dir.vpk"))
                     if (Vpk.IsOurs(f)) File.Delete(f);
@@ -259,7 +261,10 @@ namespace DeadlockDefaultMap
 
         private static string VpkName(string addons, string current)
         {
-            if (!string.IsNullOrEmpty(current) && File.Exists(Path.Combine(addons, current))) return current;
+            // Other packs (e.g. CompLock) renumber files, so the saved name may now be someone else's VPK.
+            if (!string.IsNullOrEmpty(current) && File.Exists(Path.Combine(addons, current)) && Vpk.IsOurs(Path.Combine(addons, current))) return current;
+            if (!string.IsNullOrEmpty(current) && !File.Exists(Path.Combine(addons, current))
+                && !Directory.GetFiles(addons, "pak*_dir.vpk").Any(Vpk.IsOurs)) return current;
             foreach (var f in Directory.GetFiles(addons, "pak*_dir.vpk"))
                 if (Vpk.IsOurs(f)) return Path.GetFileName(f);
             var max = 0;
