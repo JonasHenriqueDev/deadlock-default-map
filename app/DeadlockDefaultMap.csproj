@@ -8,7 +8,7 @@
     <AssemblyName>DeadlockDefaultMap</AssemblyName>
     <RootNamespace>DeadlockDefaultMap</RootNamespace>
     <ApplicationIcon>icon.ico</ApplicationIcon>
-    <Version>1.1.4</Version>
+    <Version>1.1.5</Version>
     <Product>Deadlock Default Map</Product>
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
   </PropertyGroup>
